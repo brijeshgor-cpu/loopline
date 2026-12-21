@@ -1,0 +1,62 @@
+# Development changelog
+
+## 0.1.0 — 2026-12-21 (generator g1, save format v1)
+
+First playable build covering the brief's phases 1–4 and most of phase 5.
+
+### Technical decisions
+- **Rendering: Canvas 2D.** One canvas, drawn on demand (only animates while something moves). Positions are kept in
+  cell units so resizing never breaks an animation. Chosen over SVG/DOM for smooth 60 fps line drawing on large boards.
+- **Input: pointer events** (touch, mouse, stylus) with pointer capture. Each move is sampled along the straight line
+  from the previous point (every 0.18 × cell) and coalesced events are read, so a fast swipe never skips a dot. A
+  diagonal jump inserts the shared neighbour when that is legal. Tap-to-connect and keyboard modes use the same rules.
+- **Loops:** the gesture is a sequence of cells. Moving onto the previous dot backtracks; moving onto an earlier dot
+  closes a loop (at least four dots, an edge can't be reused). Nothing resolves until release, so the player can carry
+  on from the junction into a Double Loop. Enclosure uses ray casting against each loop's polygon of dot centres, with
+  a tiny offset so no point sits on an edge.
+- **Determinism:** one 32-bit RNG state drives refills. It is saved with every move and restored by undo, so undoing
+  and repeating a move gives the same new dots (no re-rolling). Daily puzzles are a pure function of the date.
+- **Levels are generated, then validated.** `classicSpec(n)` picks size, colours, shape, obstacles, mechanics and
+  objectives from a seeded RNG. `finalize()` plays each level with the simulated player: if it needs fewer moves than the
+  target band, colour targets grow; if more, or it can't finish, the hardest objective is reduced or removed (tutorial
+  objectives are protected). Results for Classic 1–300 and Gravity 1–60 are precomputed in `data/levels.json`; other
+  levels are calibrated in the browser once and cached.
+- **No Web Worker yet.** Runtime calibration takes 20–950 ms per uncached level (measured in Node) and only runs for
+  levels outside the precomputed table (daily, weekly, survival, Classic 301+). Moving it to a worker is the next step if
+  that pause shows up on slow phones.
+- **Saves:** one versioned JSON blob in `localStorage` (`v: 1`, with a `migrate()` step for future formats). Sessions
+  save after every move and every 5 s; finished games are recorded once by attempt id, so reloading a result never
+  double-counts statistics.
+
+### Rules and balance decisions
+- **Scoring order:** base(length) × loop multiplier (Colour ×2, Capture ×3, Double ×4), plus 10 per extra dot removed by
+  effects (each dot once), then × the Flow multiplier after the streak updates. Classic adds 50 per unused move and 500
+  for completing. Values are the brief's provisional ones.
+- **Flow Streak:** a move with 5+ dots, any loop or a chain reaction raises it one level (×1 → ×1.5 → ×2 → ×3 → ×4). A
+  basic move drops one level in Classic/Daily/Zen and resets it in Endless and Rush. No streak timers.
+- **Drop objects (changed after simulation):** the first version only moved drops when the dot directly below cleared.
+  Simulations showed drops stuck one row above the exit for 30+ moves (a bottom-row dot rarely gets a partner). Drops now
+  also slip past the dot below whenever a dot right next to them clears, and are never placed in the edge columns.
+- **Generator bug found by the 11,600-board check:** drop objects were placed after ice and locks and could overwrite
+  them, leaving "break 6 ice" objectives with 5 ice on the board (163 boards). Drops are now placed first: 0 failures.
+- **Move allowance slack** (× the simulated player's median need) tuned against the casual-player targets:
+  easy 1.5 → 1.7, challenging 1.1 → 0.97, hard 1.0 → 0.93, expert 0.92 → 0.76. Normal stays 1.25.
+- **Stars:** 2 stars at 75% of a typical score, 3 at 115% and no shuffles (first version was 90%/130%, which gave one star
+  for a solid easy-level win).
+- **Golden Loop:** first attempt, no hint, undo or shuffle. Tied to the attempt number, so replays can earn stars but
+  never a missed Golden Loop.
+- **Deadlocks:** Classic, Daily, Weekly, Gravity, Survival, Zen and Rush reshuffle automatically (no move used, not
+  counted as assistance). Endless ends. Precision and other fixed boards end.
+
+### Test results (this build)
+- `node --test`: 40 tests pass.
+- `sim/balance.mjs`: see `docs/BALANCE.md`. Summary: 0 of 11,600 boards without a starting move or with an impossible
+  objective; random 4% → casual 62% → greedy 77% → lookahead 88% completion (planning pays); no Endless strategy reaches
+  300 moves; ~10% of sampled levels were won only with lucky refills (listed in the report).
+
+### Not done yet (honest list)
+- Human playtesting: every difficulty number is from simulated players.
+- Puzzle collections (themed sets) and online leaderboards (the share format and stats are ready for them).
+- A verified optimum for Precision targets (targets are the best the bounded search found).
+- Dot-shape customisation beyond round / square / diamond; more clearing animations.
+- Web Worker for runtime calibration; native packaging.
