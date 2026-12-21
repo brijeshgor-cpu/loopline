@@ -1,6 +1,6 @@
 // User interface: screens, game screen wiring, results, modes, statistics and settings.
 
-import { GEN_VERSION, PALETTES, HIGH_CONTRAST, FLOW, LOOP_LABEL, COLOR_NAMES, DIFF_LABEL } from './constants.js';
+import { APP_VERSION, GEN_VERSION, CAL_VERSION, PALETTES, HIGH_CONTRAST, FLOW, LOOP_LABEL, COLOR_NAMES, DIFF_LABEL } from './constants.js';
 import { classicSpec, dailySpec, weeklySpec, gravitySpec, survivalSpec, endlessSpec, zenSpec, rushSpec, precisionSpec, INTROS } from './generator.js';
 import { finalize } from './calibrate.js';
 import { Game, MODE_RULES } from './game.js';
@@ -53,7 +53,7 @@ const ICON = {
 };
 
 const COACH = {
-  'colour-loop': ['Colour Loop', 'Join four or more dots of one colour into a closed shape, ending on the dot you started from. Every dot of that colour clears.'],
+  'colour-loop': ['Colour Loop', 'Join four or more dots of one colour into a closed shape, such as a square, ending on the dot you started from. Every dot of that colour clears, and the new dots that drop in are other colours.'],
   ice: ['Frozen dots', 'Each connection through a frozen dot breaks one layer of ice. Once the ice is gone, the dot clears as normal.'],
   stones: ['Stones', 'Stones block connections and falling dots. Cracked stones break after you clear dots next to them.'],
   wild: ['Wild dots', 'A wild dot joins a connection of any colour, but the connection still keeps one colour.'],
@@ -119,11 +119,11 @@ function wireGo(root = app) {
 function cached(spec) {
   const table = spec.mode === 'classic' ? DATA.levels?.classic : spec.mode === 'gravity' ? DATA.levels?.gravity : null;
   const key = spec.mode === 'classic' ? spec.n : spec.mode === 'gravity' ? spec.id.split('-')[1] : null;
-  if (table && DATA.levels.gen === GEN_VERSION && table[key]) {
+  if (table && DATA.levels.gen === GEN_VERSION && DATA.levels.cal === CAL_VERSION && table[key]) {
     const r = table[key];
     return { ...spec, objectives: r.o, moves: r.m, stars: r.s };
   }
-  const ck = `loopline.cal.${GEN_VERSION}.${spec.id}`;
+  const ck = `loopline.cal.${GEN_VERSION}.${CAL_VERSION}.${spec.id}`;
   try { const c = JSON.parse(localStorage.getItem(ck)); if (c) return { ...spec, objectives: c.o, moves: c.m, stars: c.s }; } catch { /* no cache */ }
   const f = finalize(spec, 3);
   try { localStorage.setItem(ck, JSON.stringify({ o: f.objectives, m: f.moves, s: f.stars })); } catch { /* ignore */ }
@@ -398,7 +398,8 @@ SCREENS.settings = (ret) => {
     <p class="note">Focus the board, move with the arrow keys, press Space to add a dot and Enter to connect. Backspace steps back, Escape cancels, U undoes, H shows a hint.</p>
     <h3>Data</h3>
     <div class="acts"><button class="btn" id="rst">Reset all progress</button></div>
-    <p class="note">Progress is saved on this device only. No account, no ads, no purchases. Generator ${GEN_VERSION}.</p>
+    <p class="note">Progress is saved on this device only. No account, no ads, no purchases.</p>
+    <p class="ver">Loopline v${APP_VERSION} · generator ${GEN_VERSION}</p>
   </div>`;
   wireGo();
   const rerender = () => { save(); applySettings(); go('settings', ret); };
@@ -784,12 +785,14 @@ SCREENS.game = ({ game }) => {
   cleanup.push(() => { app.classList.remove('has-coach'); clearInterval(timer); clearInterval(saveTick); view.destroy(); window.removeEventListener('resize', onResize); mq.removeEventListener('change', onScheme); if (game.s.status === 'play') persist(); });
 
   // Coach card for a new mechanic.
-  if (sp.intro && COACH[sp.intro] && !S.seen[sp.intro]) {
-    const [h, p] = COACH[sp.intro];
+  // Squares work from the first level; the Colour Loop card shows on level 2 (or the first loop level reached).
+  const tip = sp.intro || (sp.mode === 'classic' && sp.n >= 2 && sp.n < 11 ? 'colour-loop' : null);
+  if (tip && COACH[tip] && !S.seen[tip]) {
+    const [h, p] = COACH[tip];
     $('coach').innerHTML = `<div class="coach"><p><b>${h}</b>${p}</p><button id="cOk">Got it</button></div>`;
     app.classList.add('has-coach');
-    $('cOk').addEventListener('click', () => { S.seen[sp.intro] = 1; save(); $('coach').innerHTML = ''; app.classList.remove('has-coach'); fit(); });
-    if (['colour-loop', 'capture', 'double'].includes(sp.intro) && game.s.used === 0) {
+    $('cOk').addEventListener('click', () => { S.seen[tip] = 1; save(); $('coach').innerHTML = ''; app.classList.remove('has-coach'); fit(); });
+    if (['colour-loop', 'capture', 'double'].includes(tip) && game.s.used === 0) {
       const p2 = solverHint(game);
       if (p2) { view.hintSeq = p2.seq; view.loop(); }
     }

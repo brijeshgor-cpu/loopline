@@ -108,6 +108,7 @@ button { font: inherit; color: inherit; }
 .btn.pri { background: var(--ink); color: var(--bg); }
 .btn.gold { background: var(--gold); color: #fff; }
 .note { color: var(--sub); font-size: 0.9rem; }
+.ver { color: var(--sub); font-size: 0.8rem; text-align: center; margin: 28px 0 calc(12px + env(safe-area-inset-bottom)); font-variant-numeric: tabular-nums; }
 textarea.share { width: 100%; min-height: 160px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 10px; font: 0.9rem/1.4 ui-monospace, Menlo, monospace; }
 
 /* Home */

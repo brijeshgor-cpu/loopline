@@ -60,7 +60,7 @@ export function classicSpec(n) {
     mode: 'classic', n, id: `classic-${n}`, gen: GEN_VERSION, seed: hashString(`classic-board:${GEN_VERSION}:${n}`),
     title: `Level ${n}`, diff, w, h, colors: rng.shuffle([0, 1, 2, 3, 4, 5]).slice(0, ncol).sort(),
     voids: [], stones: [], special: {}, plant: null, intro, refill: true, spawn: null,
-    loops: { colour: u.loopColour, capture: u.capture, double: u.double }, gravity: null, exits: false, objectives: [],
+    loops: { colour: true, capture: u.capture, double: u.double }, loopObj: u.loopColour, gravity: null, exits: false, objectives: [],
   };
   if (n <= 4) spec.colors = [0, 1, 2];
 
@@ -112,7 +112,7 @@ function pickObjectives(spec, rng, di) {
   if (s.ice) objs.push({ type: 'ice', n: s.ice.count * s.ice.layers });
   if (s.lock) objs.push({ type: 'unlock', n: s.lock.count });
   if (s.anchor) objs.push({ type: 'drop', n: s.anchor });
-  if (spec.intro === 'colour-loop' || (spec.loops.colour && !spec.loops.capture && rng.chance(0.3))) objs.push({ type: 'loop', kind: 'colour', n: spec.intro === 'colour-loop' ? 1 : rng.range(1, 2 + Math.floor(di / 2)) });
+  if (spec.intro === 'colour-loop' || ((spec.loopObj ?? spec.loops.colour) && !spec.loops.capture && rng.chance(0.3))) objs.push({ type: 'loop', kind: 'colour', n: spec.intro === 'colour-loop' ? 1 : rng.range(1, 2 + Math.floor(di / 2)) });
   if (spec.intro === 'capture' || (spec.loops.capture && !spec.intro && rng.chance(0.25))) objs.push({ type: 'capture', n: spec.intro === 'capture' ? 1 : rng.range(3, 5 + di * 2) });
   if (spec.intro === 'double' || (spec.loops.double && !spec.intro && rng.chance(0.15))) objs.push({ type: 'loop', kind: 'double', n: 1 });
   if ((s.pulse || s.link) && (spec.intro === 'pulse' || spec.intro === 'link' || rng.chance(0.5))) objs.push({ type: 'chain', n: spec.intro === 'pulse' || spec.intro === 'link' ? 2 : rng.range(2, 3 + di) });

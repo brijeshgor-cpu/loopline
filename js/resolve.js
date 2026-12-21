@@ -75,7 +75,10 @@ export function resolveMove(board0, path, cfg, rng, moveNo = 1) {
     }
   }
 
-  const refill = cfg.refill ? () => newDot(b, rng, cfg.colors, cfg.spawn) : null;
+  // After a loop, the new dots that drop in never have the loop's colour (if another colour is in play).
+  const fresh = a.type !== 'none' && a.color != null && cfg.colors.filter((c) => c !== a.color).length > 0
+    ? cfg.colors.filter((c) => c !== a.color) : cfg.colors;
+  const refill = cfg.refill ? () => newDot(b, rng, fresh, cfg.spawn) : null;
   const settle = () => {
     const { spawn } = applyGravity(b, b.g, refill);
     Object.assign(ev.spawn, spawn);

@@ -3,7 +3,7 @@
 **Connect. Clear. Repeat.** A minimal, mobile-first colour-connecting puzzle game in plain HTML, CSS and JavaScript
 (ES modules, no build step, no dependencies, no accounts, no purchases).
 
-Drag across neighbouring dots of the same colour to clear them. Close a loop to clear a whole colour (Colour Loop),
+Drag across neighbouring dots of the same colour to clear them. Close a loop (a square is the smallest) to clear a whole colour, and the new dots that drop in are other colours (Colour Loop),
 loop around other dots to clear them too (Capture Loop), or close two loops in one gesture (Double Loop).
 
 ## Run it

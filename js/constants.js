@@ -1,6 +1,9 @@
 // Shared constants: versions, palettes, scoring tables.
 
+// App version shown in Settings. Bump it with every update (1.0 → 1.1 → …) and add a CHANGELOG entry.
+export const APP_VERSION = '1.0';
 export const GEN_VERSION = 'g1';   // level generator version, stored with every level id
+export const CAL_VERSION = 2;      // calibration rules version (2: loops from level 1, no loop colour in the refill)
 export const SAVE_VERSION = 1;     // save format version
 
 export const COLOR_NAMES = ['coral', 'sage', 'sky', 'mustard', 'lavender', 'teal'];

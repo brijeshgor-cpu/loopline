@@ -52,6 +52,26 @@ test('Colour Loop: a 2×2 square clears every dot of the colour', () => {
   assert.equal(board.cells.filter((c) => c.t === 'dot' && c.c === 0).length, 0);
 });
 
+test('after a square, the dots that drop in never have the square\'s colour', () => {
+  for (let seed = 1; seed <= 50; seed++) {
+    const b = boardFrom(['AAB', 'AAB', 'BBA']);
+    const { p } = go(b, [0, 1, 4, 3, 0]);
+    const { board, ev } = resolveMove(b, p, cfg({ refill: true, colors: [0, 1, 2] }), new RNG(seed));
+    assert.equal(ev.removedTotal, 5);
+    assert.equal(board.cells.filter((c) => c.t === 'dot' && c.c === 0).length, 0, `seed ${seed}`);
+    assert.equal(countDots(board), 9);
+  }
+  // A plain connection can still bring the same colour back.
+  let same = 0;
+  for (let seed = 1; seed <= 50; seed++) {
+    const b = boardFrom(['AAB', 'BBC', 'CCB']);
+    const { p } = go(b, [0, 1]);
+    const { board } = resolveMove(b, p, cfg({ refill: true, colors: [0, 1, 2] }), new RNG(seed));
+    same += board.cells.filter((c) => c.t === 'dot' && c.c === 0).length;
+  }
+  assert.ok(same > 0);
+});
+
 test('a loop needs four distinct dots and loops must be allowed', () => {
   const b = boardFrom(['AA', 'AA']);
   const { r } = go(b, [0, 1, 3, 2, 0], NOLOOPS);

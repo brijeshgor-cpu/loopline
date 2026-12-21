@@ -1,5 +1,24 @@
 # Development changelog
 
+Every update bumps `APP_VERSION` in `js/constants.js` (shown at the bottom of Settings) and the service-worker cache
+name in `sw.js`, and gets an entry here.
+
+## v1.0 — 2026-12-21 (generator g1, calibration 2, save format v1)
+
+- **Version number** at the bottom of Settings ("Loopline v1.0 · generator g1"). It goes up with every update; the
+  offline cache is renamed with it, so installed copies pick up the new files.
+- **Squares work from Level 1.** Closing any loop of one colour (a 2×2 square is the smallest) clears every dot of
+  that colour. Before, Colour Loops only unlocked at Level 11, so in Levels 1–10 the line refused to close. A
+  "Colour Loop" card explains it on Level 2. Level 11 keeps its loop objective; no level's board or objectives changed.
+- **New dots after a loop are other colours.** The dots that drop in to fill the gaps never have the loop's colour
+  (when another colour is in play), so the colour really is gone from the board for that move. Plain connections
+  refill from every colour as before.
+- **Recalibrated** Classic 1–300 and Gravity 1–60 (`data/levels.json`, `cal: 2`). Locally cached calibrations from
+  0.1.0 are ignored. Level 1 now gives 12 moves (was 15), Level 2 11 (was 14). Balance after the change: casual
+  simulated player completes easy 81%, normal 67%, challenging 40%, hard 43%, expert 38%; 0 impossible boards in 11,600.
+  Endless runs last longer with loop play (median 75 moves vs ~40 before) and still none reached the 300-move cap.
+- New test: after a square, no dot of that colour comes back in the refill (50 seeds).
+
 ## 0.1.0 — 2026-12-21 (generator g1, save format v1)
 
 First playable build covering the brief's phases 1–4 and most of phase 5.
