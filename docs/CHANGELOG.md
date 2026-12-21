@@ -3,6 +3,21 @@
 Every update bumps `APP_VERSION` in `js/constants.js` (shown at the bottom of Settings) and the service-worker cache
 name in `sw.js`, and gets an entry here.
 
+## v1.2 — 2026-12-21
+
+- **No more look-alike colours in the unlockable themes.** Each theme had a green and a teal (or a blue and a violet)
+  that were hard to tell apart. Closest pair (ΔE2000) before → after:
+  - Ocean 14.4 → 25.3: teal → driftwood brown #9C7236, violet #7C6FD8 → #9A5FC8.
+  - Botanical 15.8 → 20.5: teal → blossom pink #E888B0.
+  - Retro 16.2 → 24.0: teal → brown #96723C.
+  - Midnight 14.1 → 20.4: cyan → apricot #F6904E.
+  - Neon 17.8 → 29.3: cyan → neon orange #FF8A1F.
+  - Aurora 15.6 → 22.6: teal → amber #DE722A, violet #9B7BEA → #B06FD8.
+  - Sunset (23.9) and Clear (22.3, the colour-blind-safe set) already passed and are unchanged.
+  - Pastel stays at 17.9 (v1.1): soft colours can't get much further apart (the best possible fifth colour reaches about 19).
+  - Monochrome keeps its six greys: they can't be far apart, so it always shows symbols inside the dots.
+- No gameplay change.
+
 ## v1.1 — 2026-12-21
 
 - **Teal replaced by clay brown (#A07856)** in the default Loopline colours. Teal (#4EA9A5) and sage (#78A995) looked

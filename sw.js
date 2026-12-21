@@ -1,5 +1,5 @@
 // Offline support: cache the app shell on install, serve cache-first, refresh in the background.
-const CACHE = 'loopline-v1.1'; // match APP_VERSION in js/constants.js
+const CACHE = 'loopline-v1.2'; // match APP_VERSION in js/constants.js
 const FILES = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'icons/maskable-512.png', 'icons/favicon-32.png',
   'data/levels.json', 'data/precision.json',
   ...['main', 'constants', 'rng', 'board', 'path', 'resolve', 'scoring', 'objectives', 'generator', 'calibrate', 'solver', 'game', 'storage', 'achievements', 'render', 'input', 'audio'].map((f) => `js/${f}.js`)];
