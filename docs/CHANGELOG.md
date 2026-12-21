@@ -3,6 +3,14 @@
 Every update bumps `APP_VERSION` in `js/constants.js` (shown at the bottom of Settings) and the service-worker cache
 name in `sw.js`, and gets an entry here.
 
+## v1.1 — 2026-12-21
+
+- **Teal replaced by clay brown (#A07856)** in the default Loopline colours. Teal (#4EA9A5) and sage (#78A995) looked
+  like two greens on a phone (colour difference ΔE2000 8.8). The closest pair is now sky and lavender at 20.1; clay is
+  21.5 or more from every other colour and stands out on both the light and dark board. Pastel's teal became a
+  pastel clay (#BF9A7C) for the same reason (closest pair 8.7 → 17.9). Colour 5 is now called "clay".
+- No gameplay change; levels, scores and saves are unaffected.
+
 ## v1.0 — 2026-12-21 (generator g1, calibration 2, save format v1)
 
 - **Version number** at the bottom of Settings ("Loopline v1.0 · generator g1"). It goes up with every update; the

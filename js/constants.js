@@ -1,21 +1,21 @@
 // Shared constants: versions, palettes, scoring tables.
 
 // App version shown in Settings. Bump it with every update (1.0 → 1.1 → …) and add a CHANGELOG entry.
-export const APP_VERSION = '1.0';
+export const APP_VERSION = '1.1';
 export const GEN_VERSION = 'g1';   // level generator version, stored with every level id
 export const CAL_VERSION = 2;      // calibration rules version (2: loops from level 1, no loop colour in the refill)
 export const SAVE_VERSION = 1;     // save format version
 
-export const COLOR_NAMES = ['coral', 'sage', 'sky', 'mustard', 'lavender', 'teal'];
+export const COLOR_NAMES = ['coral', 'sage', 'sky', 'mustard', 'lavender', 'clay'];
 export const SYMBOLS = ['circle', 'triangle', 'square', 'diamond', 'plus', 'star'];
 export const LINK_SYMBOLS = ['diamond', 'triangle', 'square', 'star'];
 
 // Cosmetic themes. Colours only; no theme changes rules. `unlock` names the requirement.
 export const PALETTES = {
-  loopline: { name: 'Loopline', dots: ['#E77979', '#78A995', '#719FCB', '#E5BD69', '#A68AC5', '#4EA9A5'] },
+  loopline: { name: 'Loopline', dots: ['#E77979', '#78A995', '#719FCB', '#E5BD69', '#A68AC5', '#A07856'] },
   clear: { name: 'Clear view', note: 'Colour-blind safe', symbols: true,
     dots: ['#D55E00', '#009E73', '#0072B2', '#E6A700', '#CC79A7', '#56B4E9'] },
-  pastel: { name: 'Pastel', unlock: 'level:10', dots: ['#F2A3A3', '#9FCDB5', '#9DC1E6', '#F2D58E', '#C5AEE0', '#8ED3CF'] },
+  pastel: { name: 'Pastel', unlock: 'level:10', dots: ['#F2A3A3', '#9FCDB5', '#9DC1E6', '#F2D58E', '#C5AEE0', '#BF9A7C'] },
   ocean: { name: 'Ocean', unlock: 'ach:full-circle', dots: ['#F07F6B', '#3FA796', '#2F7FC1', '#F2C14E', '#7C6FD8', '#22B5C9'] },
   sunset: { name: 'Sunset', unlock: 'level:25', dots: ['#E4572E', '#8AA05B', '#5C7FB8', '#F3A712', '#B5649E', '#2E9C95'] },
   botanical: { name: 'Botanical', unlock: 'level:50', dots: ['#D9644A', '#5E9A62', '#5A8FB0', '#D8A93A', '#9278B6', '#3F8F86'] },
