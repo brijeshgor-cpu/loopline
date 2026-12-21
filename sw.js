@@ -1,6 +1,6 @@
 // Offline support: cache the app shell on install, serve cache-first, refresh in the background.
-const CACHE = 'loopline-v1';
-const FILES = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
+const CACHE = 'loopline-v2';
+const FILES = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'icons/maskable-512.png', 'icons/favicon-32.png',
   'data/levels.json', 'data/precision.json',
   ...['main', 'constants', 'rng', 'board', 'path', 'resolve', 'scoring', 'objectives', 'generator', 'calibrate', 'solver', 'game', 'storage', 'achievements', 'render', 'input', 'audio'].map((f) => `js/${f}.js`)];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
