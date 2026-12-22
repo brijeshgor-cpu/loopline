@@ -3,6 +3,10 @@
 Every update bumps `APP_VERSION` in `js/constants.js` (shown at the bottom of Settings) and the service-worker cache
 name in `sw.js`, and gets an entry here.
 
+## v1.3 — 2026-12-22
+
+- Offline: the game now clears only its own older offline copies when it updates, and reads only from its own copy. It no longer deletes the offline copies of other BG Studios apps on the same site. Saves, scores and settings are untouched.
+
 ## v1.2 — 2026-12-21
 
 - **No more look-alike colours in the unlockable themes.** Each theme had a green and a teal (or a blue and a violet)
